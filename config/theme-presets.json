@@ -1,0 +1,41 @@
+{
+  "product": "Gaming OS",
+  "version": "1.0",
+  "upstream": {
+    "distribution": "Ubuntu",
+    "release": "26.04.1 LTS",
+    "codename": "Resolute Raccoon",
+    "architecture": "amd64"
+  },
+  "desktop": {
+    "environment": "KDE Plasma",
+    "identity": "Windows XP-inspired Luna desktop",
+    "start_menu": "Windows 7-style classic menu",
+    "tile_launcher": "Optional Windows 8/8.1-inspired full-screen launcher",
+    "taskbar": "Custom translucent Aero-inspired Plasma panel"
+  },
+  "shared_palettes": [
+    {"id": "xp-luna-blue", "name": "Classic XP Luna Blue", "default": true},
+    {"id": "xp-silver", "name": "Classic XP Silver"},
+    {"id": "xp-olive", "name": "Classic XP Olive"}
+  ],
+  "workstation_profiles": {
+    "s30": {
+      "owner": "Kenari",
+      "device": "Lenovo ThinkStation S30",
+      "theme": "S30 Blue Cyberpunk",
+      "primary_colors": ["electric-blue", "cyan"],
+      "panel_tint": "blue-cyan",
+      "boot_artwork": "artwork/boot/s30-original-neon-city.png"
+    },
+    "p710": {
+      "owner": "Mommy",
+      "device": "Lenovo ThinkStation P710",
+      "theme": "P710 Pink Cyberpunk",
+      "primary_colors": ["pink", "magenta"],
+      "panel_tint": "pink-magenta",
+      "boot_artwork": "artwork/boot/p710-original-neon-city.png"
+    }
+  },
+  "status": "design-specification-only; no installable ISO has been built" 
+}
