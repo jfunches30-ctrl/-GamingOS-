@@ -43,7 +43,3 @@ Use KDE Plasma as the customization platform because its panels, menus, widgets,
 
 ## Artwork and trademark guidance
 Use original neon-city artwork created for Gaming OS. The concept screenshots supplied for planning may guide color, layout, and mood, but do not redistribute third-party game logos, character art, or other copyrighted franchise assets as part of the operating system. Lenovo and ThinkStation names are used only to identify the target hardware; do not imply Lenovo endorsement.
-
-
-## Artwork and trademark guidance
-Use original neon-city artwork created for Gaming OS. The concept screenshots supplied for planning may guide color, layout, and mood, but do not redistribute third-party game logos, character art, or other copyrighted franchise assets as part of the operating system. Lenovo and ThinkStation names are used only to identify the target hardware; do not imply Lenovo endorsement.
