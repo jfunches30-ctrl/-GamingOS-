@@ -1,0 +1,15 @@
+{
+  "edition": "P710",
+  "owner_label": "Mommy",
+  "machine": "Lenovo ThinkStation P710",
+  "accent_colors": [
+    "pink",
+    "magenta",
+    "purple",
+    "RGB"
+  ],
+  "boot_artwork": "Cyberpunk-style city; P710 and Lenovo ThinkStation branding; pink-to-cyan progress bar",
+  "start_menu": "Windows 7-inspired classic menu",
+  "launcher": "Windows 8/8.1-inspired colorful tile launcher",
+  "taskbar": "Custom translucent Aero-inspired taskbar"
+}

@@ -1,0 +1,13 @@
+{
+  "edition": "S30",
+  "owner_label": "Kenari",
+  "machine": "Lenovo ThinkStation S30",
+  "accent_colors": [
+    "blue",
+    "cyan"
+  ],
+  "boot_artwork": "Cyberpunk-style city; S30 and Lenovo ThinkStation branding; blue-cyan progress bar",
+  "start_menu": "Windows 7-inspired classic menu",
+  "launcher": "Windows 8/8.1-inspired colorful tile launcher",
+  "taskbar": "Custom translucent Aero-inspired taskbar"
+}
