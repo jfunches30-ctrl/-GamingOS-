@@ -1,13 +1,13 @@
 # Gaming OS 1.0 build preparation
 
 ## Base
-Target Ubuntu 26.04 LTS amd64. Build and test inside a disposable virtual machine first. Do not use the 1-byte ISO placeholder currently present in the repository.
+Target Ubuntu 26.04.1 LTS amd64. Build and test inside a disposable virtual machine first. Do not use the 1-byte ISO placeholder currently present in the repository.
 
 ## Current scope
 This repository currently defines the 1.0 platform and provides a post-install package setup helper. It does not yet produce a bootable custom ISO.
 
 ## Recommended staged workflow
-1. Obtain the official Ubuntu 26.04 LTS amd64 installation image from Ubuntu.
+1. Obtain the official Ubuntu 26.04.1 LTS amd64 installation image from Ubuntu.
 2. Verify its published checksum and signature using Ubuntu's official instructions.
 3. Install it in a UEFI virtual machine with a clean virtual disk.
 4. Apply the Gaming OS package setup script after reviewing its package list.
@@ -18,7 +18,7 @@ This repository currently defines the 1.0 platform and provides a post-install p
 9. Publish a real ISO, SHA256SUMS file, build logs, and release notes only after successful end-to-end testing.
 
 ## Package script
-Run from a fresh Ubuntu 26.04 LTS install:
+Run from a fresh Ubuntu 26.04.1 LTS install:
 ```bash
 sudo bash scripts/install-gaming-packages.sh
 ```
