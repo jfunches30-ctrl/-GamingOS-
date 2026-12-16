@@ -15,27 +15,45 @@
     "taskbar": "Custom translucent Aero-inspired Plasma panel"
   },
   "shared_palettes": [
-    {"id": "xp-luna-blue", "name": "Classic XP Luna Blue", "default": true},
-    {"id": "xp-silver", "name": "Classic XP Silver"},
-    {"id": "xp-olive", "name": "Classic XP Olive"}
+    {
+      "id": "xp-luna-blue",
+      "name": "Classic XP Luna Blue",
+      "default": true
+    },
+    {
+      "id": "xp-silver",
+      "name": "Classic XP Silver"
+    },
+    {
+      "id": "xp-olive",
+      "name": "Classic XP Olive"
+    }
   ],
   "workstation_profiles": {
     "s30": {
       "owner": "Kenari",
       "device": "Lenovo ThinkStation S30",
       "theme": "S30 Blue Cyberpunk",
-      "primary_colors": ["electric-blue", "cyan"],
+      "primary_colors": [
+        "electric-blue",
+        "cyan"
+      ],
       "panel_tint": "blue-cyan",
-      "boot_artwork": "artwork/boot/s30-original-neon-city.png"
+      "boot_artwork": "artwork/boot/s30-original-neon-city.png",
+      "boot_artwork_status": "planned; source artwork not yet added to repository"
     },
     "p710": {
       "owner": "Mommy",
       "device": "Lenovo ThinkStation P710",
       "theme": "P710 Pink Cyberpunk",
-      "primary_colors": ["pink", "magenta"],
+      "primary_colors": [
+        "pink",
+        "magenta"
+      ],
       "panel_tint": "pink-magenta",
-      "boot_artwork": "artwork/boot/p710-original-neon-city.png"
+      "boot_artwork": "artwork/boot/p710-original-neon-city.png",
+      "boot_artwork_status": "planned; source artwork not yet added to repository"
     }
   },
-  "status": "design-specification-only; no installable ISO has been built" 
+  "status": "design-specification-only; no installable ISO has been built"
 }
