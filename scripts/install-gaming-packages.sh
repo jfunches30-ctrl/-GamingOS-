@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gaming OS 1.0 — post-install gaming package setup
-# Target: a fresh Ubuntu 26.04 LTS amd64 installation.
+# Target: a fresh Ubuntu 26.04.1 LTS amd64 installation.
 # This is NOT an ISO builder and does not install the Gaming OS desktop theme.
 
 set -Eeuo pipefail
@@ -49,7 +49,6 @@ apt-get install -y "${packages[@]}"
 
 # Add Flathub for this machine's user; no games are installed automatically.
 if command -v flatpak >/dev/null 2>&1; then
-  flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo || true
 fi
 
 echo
