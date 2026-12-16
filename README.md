@@ -34,7 +34,7 @@ The selected interface is a hybrid rather than a pixel-for-pixel Windows clone:
 The S30 and P710 profiles change appearance only; they do not change the underlying Ubuntu base or system packages.
 
 ## Repository status
-This repository is being prepared for the 1.0 build. The existing file named `GamingOS-1.0-Ubuntu-26.04-LTS-amd64.iso` is a 1-byte placeholder and is **not an installable ISO**. Do not flash it to a USB drive or attempt to install it.
+This repository is being prepared for the 1.0 build. The existing file named `GamingOS-1.0-Ubuntu-26.04-LTS-amd64.iso 🎮🐧` is a 1-byte placeholder and is **not an installable ISO**. Do not flash it to a USB drive or attempt to install it.
 
 The build scripts and configuration are starter materials. They must be tested on virtual machines and then on supported hardware before a real installation image is published. No successful ISO build or hardware validation is claimed yet.
 
