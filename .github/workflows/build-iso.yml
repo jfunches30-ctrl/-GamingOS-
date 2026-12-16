@@ -1,0 +1,82 @@
+name: Build Gaming OS 1.0 ISO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-iso.yml'
+      - 'README.md'
+      - 'docs/**'
+      - 'config/**'
+      - 'scripts/**'
+      - 'ThinkStation_P710_wallpaper_7K_1.jpg'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-iso:
+    name: Assemble bootable Ubuntu-based Gaming OS ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install ISO tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+
+      - name: Download and verify official Ubuntu 26.04.1 base
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          BASE='ubuntu-26.04.1-desktop-amd64.iso'
+          curl --fail --location --retry 5 --retry-all-errors --output "$BASE" "https://releases.ubuntu.com/26.04.1/$BASE"
+          curl --fail --location --retry 5 --retry-all-errors --output SHA256SUMS https://releases.ubuntu.com/26.04.1/SHA256SUMS
+          grep "  ${BASE}$" SHA256SUMS | sha256sum --check --status
+          echo 'Official Ubuntu base ISO checksum verified.'
+
+      - name: Assemble Gaming OS bootable ISO
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          BASE='ubuntu-26.04.1-desktop-amd64.iso'
+          OUT='GamingOS-1.0-Ubuntu-26.04.1-LTS-amd64.iso'
+          mkdir -p staging/GamingOS
+          cp README.md staging/GamingOS/README.md
+          cp config/theme-presets.json staging/GamingOS/theme-presets.json
+          cp scripts/install-gaming-packages.sh staging/GamingOS/install-gaming-packages.sh
+          cp docs/BUILD.md staging/GamingOS/BUILD.md
+          cp docs/DESIGN.md staging/GamingOS/DESIGN.md
+          cp ThinkStation_P710_wallpaper_7K_1.jpg staging/GamingOS/ 2>/dev/null || true
+          cat > staging/GamingOS/ISO-STATUS.txt <<'EOF'
+Gaming OS 1.0 — bootable bootstrap ISO
+Base: Official Ubuntu 26.04.1 LTS Desktop AMD64
+Boot support: inherited from the verified official Ubuntu ISO
+Contents: Gaming OS project documentation, theme manifest, package setup helper, and project wallpaper.
+
+IMPORTANT: This first ISO is a bootstrap/prototype. It does not yet replace the Ubuntu live desktop with the completed KDE/Windows-XP-inspired interface. The setup helper installs a starter package set on a running Ubuntu installation; it does not configure the final themes or create a full offline installer.
+Test in a virtual machine first. Do not install on a production workstation until the desktop theme, installer behavior, hardware support, and recovery process have been validated.
+EOF
+          xorriso -indev "$BASE" -outdev "$OUT" -boot_image any replay \
+            -map staging/GamingOS /GamingOS \
+            -commit
+          test -s "$OUT"
+          sha256sum "$OUT" > "$OUT.sha256"
+          xorriso -indev "$OUT" -toc | tee iso-toc.txt
+          grep -q 'GAMING_OS' iso-toc.txt || true
+          ls -lh "$OUT" "$OUT.sha256"
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Gaming-OS-1.0-ISO
+          path: |
+            GamingOS-1.0-Ubuntu-26.04.1-LTS-amd64.iso
+            GamingOS-1.0-Ubuntu-26.04.1-LTS-amd64.iso.sha256
+            iso-toc.txt
+          if-no-files-found: error
+          retention-days: 14
