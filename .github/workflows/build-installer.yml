@@ -1,0 +1,41 @@
+name: Build Gaming OS 1.0 358 MB network installer
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-installer.yml"
+      - "scripts/build-exact-iso.sh"
+      - "docs/BUILD-358MB.md"
+      - "README.md"
+  push:
+    branches: [gaming-os-1.0]
+    paths:
+      - ".github/workflows/build-installer.yml"
+      - "scripts/build-exact-iso.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  build-network-installer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Install ISO inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+      - name: Build exact-size network installer
+        run: bash scripts/build-exact-iso.sh
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GamingOS-1.0-Ubuntu-26.04.1-Network-Installer-358MB
+          path: |
+            dist/GamingOS-1.0-Ubuntu-26.04.1-Network-Installer-358MB.iso
+            dist/GamingOS-1.0-Ubuntu-26.04.1-Network-Installer-358MB.iso.sha256
+          if-no-files-found: error
+          retention-days: 30
